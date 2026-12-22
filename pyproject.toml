@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-mcpbound"
+version = "0.1.0"
+description = "Offline MCP manifest and tool-definition attack-surface oracle with deterministic SARIF CI gates by Baysöz Labs."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+authors = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" }
+]
+keywords = ["mcp", "security", "appsec", "red-team", "sarif", "prompt-injection", "supply-chain", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance"
+]
+dependencies = []
+
+[project.scripts]
+mcpbound = "mcpbound.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-mcpbound"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-mcpbound"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-mcpbound/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpbound"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "E501"]
